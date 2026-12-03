@@ -57,7 +57,7 @@ sealed class BluetoothServer
         var w = new DataWriter();
         w.WriteByte(0x25);
         w.WriteByte((byte)name.Length);
-        w.UnicodeEncoding = UnicodeEncoding.Utf8;
+        w.UnicodeEncoding = Windows.Storage.Streams.UnicodeEncoding.Utf8;
         w.WriteString(name);
         provider.SdpRawAttributes.Add(0x100, w.DetachBuffer());
         provider.StartAdvertising(listener, true);
